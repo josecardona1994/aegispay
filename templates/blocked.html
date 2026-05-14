@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}AegisPay // BLOCKED{% endblock %}
+{% block content %}
+<div class="blocked-screen">
+    <div class="blocked-card">
+
+        <div class="blocked-icon-wrap">
+            <div class="blocked-icon">⚠</div>
+            <div class="blocked-pulse"></div>
+        </div>
+
+        <h1 class="blocked-title">TRANSACTION BLOCKED</h1>
+        <p class="blocked-sub">AegisPay Trust Engine detected an active threat</p>
+
+        {% if attempted_amount %}
+        <div class="blocked-amount">
+            Attempted: <strong>${{ '%.2f'|format(attempted_amount) }}</strong>
+        </div>
+        {% endif %}
+
+        <div class="blocked-score">
+            <div class="score-label">NETWORK TRUST SCORE</div>
+            <div class="score-value danger">{{ assessment.score }}/100</div>
+        </div>
+
+        <div class="blocked-reason">
+            <div class="reason-label">// reason</div>
+            <div class="reason-text">{{ reason }}</div>
+        </div>
+
+        <div class="signals-list">
+            <div class="signals-label">// telemetry</div>
+            {% for s in assessment.signals %}
+            <div class="signal-row signal-{{ s.status }}">
+                <span class="signal-name">{{ s.name }}</span>
+                <span class="signal-status">{{ s.status|upper }}</span>
+                <span class="signal-detail">{{ s.detail }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="blocked-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn-ghost">RETURN TO DASHBOARD</a>
+            <a href="{{ url_for('alerts') }}" class="btn-primary">VIEW ALERTS LOG</a>
+        </div>
+
+        <div class="blocked-recommendations">
+            <strong>// recommended actions</strong>
+            <ol>
+                <li>Disconnect from the current network immediately</li>
+                <li>Switch to mobile data (cellular)</li>
+                <li>Re-attempt transaction from a trusted environment</li>
+                <li>Report incident via the AegisPay support channel</li>
+            </ol>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

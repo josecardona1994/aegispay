@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}AegisPay // Alerts{% endblock %}
+{% block content %}
+<div class="alerts-screen">
+    <div class="section-header">
+        <h2>SECURITY_ALERTS_LOG</h2>
+        <span class="tx-count">{{ alerts|length }} entries</span>
+    </div>
+
+    {% if alerts %}
+    <ul class="alerts-list">
+        {% for a in alerts %}
+        <li class="alert-row alert-{{ a.severity }}">
+            <div class="alert-time">{{ a.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+            <div class="alert-body">
+                <div class="alert-title">
+                    [{{ a.severity|upper }}] {{ a.title }}
+                </div>
+                <div class="alert-detail">{{ a.detail }}</div>
+                <div class="alert-meta">
+                    signal: {{ a.signal_type }} // trust: {{ a.trust_score }}/100
+                </div>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty">No alerts logged yet — clean run.</div>
+    {% endif %}
+</div>
+{% endblock %}

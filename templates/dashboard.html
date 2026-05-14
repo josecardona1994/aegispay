@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}AegisPay // Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard">
+
+    <section class="balance-card">
+        <div class="balance-header">
+            <div class="balance-greeting">
+                <div class="greet">// hello</div>
+                <h1 class="greet-name">{{ user.full_name }}</h1>
+            </div>
+            <div class="account-id">ACCT 4582-7711-0093</div>
+        </div>
+
+        <div class="balance-amount">
+            <span class="currency">AUD</span>
+            <span class="amount">${{ '%.2f'|format(user.balance_aud) }}</span>
+        </div>
+
+        <div class="balance-actions">
+            <a href="{{ url_for('transfer') }}" class="btn-primary">
+                <span class="btn-icon">▶</span> TRANSFER
+            </a>
+            <a href="{{ url_for('alerts') }}" class="btn-ghost">
+                <span class="btn-icon">⚠</span> ALERTS
+            </a>
+        </div>
+    </section>
+
+    <section class="trust-detail" id="trust-detail">
+        <div class="section-header">
+            <h2>NETWORK_TRUST_ENGINE</h2>
+            <span class="section-pulse"></span>
+        </div>
+        <div class="signals-grid" id="signals-grid">
+            <div class="signal-card placeholder">awaiting telemetry...</div>
+        </div>
+    </section>
+
+    <section class="tx-list">
+        <div class="section-header">
+            <h2>RECENT_TRANSACTIONS</h2>
+            <span class="tx-count">{{ transactions|length }} entries</span>
+        </div>
+
+        {% if transactions %}
+        <ul class="tx-items">
+            {% for tx in transactions %}
+            <li class="tx-item tx-status-{{ tx.status }}">
+                <div class="tx-main">
+                    <div class="tx-recipient">
+                        {{ tx.recipient_name or tx.recipient_account }}
+                    </div>
+                    <div class="tx-meta">
+                        <span class="tx-date">{{ tx.timestamp.strftime('%Y-%m-%d %H:%M') }}</span>
+                        <span class="tx-trust">trust: {{ tx.trust_score_at_tx }}</span>
+                    </div>
+                    {% if tx.description %}
+                    <div class="tx-desc">{{ tx.description }}</div>
+                    {% endif %}
+                </div>
+                <div class="tx-amount">
+                    <div class="tx-value">-${{ '%.2f'|format(tx.amount_aud) }}</div>
+                    <div class="tx-status">{{ tx.status|upper }}</div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty">No transactions yet</div>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

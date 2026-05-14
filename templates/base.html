@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0e0a">
+    <title>{% block title %}AegisPay{% endblock %}</title>
+
+    <link rel="manifest" href="{{ url_for('manifest') }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AegisPay">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Major+Mono+Display&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/aegispay.css') }}">
+</head>
+<body class="{% if protection_mode == 'on' %}mode-protected{% else %}mode-vulnerable{% endif %}">
+
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">&#9648;&#9648;</span>
+            <span class="brand-name">AEGIS<span class="brand-pay">PAY</span></span>
+            <span class="version-badge">v{{ app_version }}</span>
+        </div>
+
+        {% if current_user and current_user.is_authenticated %}
+        <nav class="nav">
+            <a href="{{ url_for('dashboard') }}">DASHBOARD</a>
+            <a href="{{ url_for('transfer') }}">TRANSFER</a>
+            <a href="{{ url_for('alerts') }}">ALERTS</a>
+            <a href="{{ url_for('logout') }}" class="logout">LOGOUT</a>
+        </nav>
+        {% endif %}
+
+        <div id="trust-widget" class="trust-widget" data-protected="{{ protection_mode }}">
+            <div class="trust-label">NETWORK TRUST</div>
+            <div class="trust-score" id="trust-score">--</div>
+            <div class="trust-verdict" id="trust-verdict">scanning...</div>
+        </div>
+    </header>
+
+    <main class="main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                {% for category, msg in messages %}
+                    <div class="flash flash-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <span>AEGISPAY // {{ now().strftime('%Y.%m.%d %H:%M:%S') }} UTC</span>
+        <span>SCAMS PREVENTION FRAMEWORK COMPLIANT</span>
+        <span class="mode-indicator">MODE: {{ protection_mode|upper }}</span>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/aegispay.js') }}"></script>
+</body>
+</html>

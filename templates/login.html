@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}AegisPay // Authenticate{% endblock %}
+{% block content %}
+<div class="auth-screen">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-prompt">$ aegispay --auth</div>
+            <h1 class="auth-title">SECURE ACCESS</h1>
+            <p class="auth-sub">Mobile FinTech with adaptive network defence</p>
+        </div>
+
+        <form method="POST" class="auth-form" autocomplete="off">
+            <label class="field">
+                <span class="field-label">USERNAME</span>
+                <input type="text" name="username" required autofocus
+                       value="maria.santos" spellcheck="false">
+            </label>
+
+            <label class="field">
+                <span class="field-label">PASSWORD</span>
+                <input type="password" name="password" required
+                       value="Demo2026!">
+            </label>
+
+            <button type="submit" class="btn-primary">
+                <span class="btn-icon">▶</span>
+                AUTHENTICATE
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <div class="auth-info">
+                <span class="dot ok"></span>
+                Demo credentials pre-filled for assessor convenience
+            </div>
+            {% if protected %}
+            <div class="auth-info">
+                <span class="dot ok"></span>
+                Pre-auth network integrity check ACTIVE
+            </div>
+            {% else %}
+            <div class="auth-info warn">
+                <span class="dot warn"></span>
+                Pre-auth checks DISABLED (vulnerable mode)
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

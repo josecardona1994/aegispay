@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}AegisPay // Transfer{% endblock %}
+{% block content %}
+<div class="transfer-screen">
+    <div class="card">
+        <div class="card-header">
+            <div class="prompt">$ aegispay --transfer</div>
+            <h1>NEW TRANSFER</h1>
+            <p class="card-sub">Available balance: <strong>${{ '%.2f'|format(user.balance_aud) }}</strong></p>
+        </div>
+
+        <form method="POST" class="transfer-form">
+            <label class="field">
+                <span class="field-label">RECIPIENT NAME</span>
+                <input type="text" name="recipient_name" placeholder="John Smith" required>
+            </label>
+
+            <label class="field">
+                <span class="field-label">RECIPIENT ACCOUNT / PAYID</span>
+                <input type="text" name="recipient" placeholder="BSB 062-000 Acct 12345678" required>
+            </label>
+
+            <label class="field">
+                <span class="field-label">AMOUNT (AUD)</span>
+                <input type="number" name="amount" step="0.01" min="0.01" placeholder="0.00" required>
+            </label>
+
+            <label class="field">
+                <span class="field-label">DESCRIPTION (optional)</span>
+                <input type="text" name="description" placeholder="Rent, dinner, etc.">
+            </label>
+
+            <div class="trust-warning" id="trust-warning"></div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('dashboard') }}" class="btn-ghost">CANCEL</a>
+                <button type="submit" class="btn-primary" id="submit-btn">
+                    <span class="btn-icon">▶</span> AUTHORIZE TRANSFER
+                </button>
+            </div>
+        </form>
+
+        {% if protected %}
+        <div class="security-note">
+            <strong>// security</strong> This transaction will be evaluated by the
+            Trust Engine. Anomalies in ARP, DNS, TLS or wireless network state
+            will trigger automatic blocking.
+        </div>
+        {% else %}
+        <div class="security-note vulnerable">
+            <strong>// vulnerable mode</strong> No network integrity checks are
+            being performed. This is the v1 demonstration only.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
